@@ -3,502 +3,321 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>AARU // SKULL BADSHAH OS</title>
+<title>J.A.R.V.I.S. // MARK-85 ULTRA</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', monospace; -webkit-tap-highlight-color: transparent; }
-  body { background: #010502; color: #00ff66; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-  #bgGhost { position: fixed; inset: 0; pointer-events: none; z-index: 0; font-size: 9px; color: rgba(0,255,102,0.14); padding: 55px 8px; overflow: hidden; white-space: pre-wrap; line-height: 1.35; }
-  .top-head { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; background: #020e05; border-bottom: 1px solid #00ff66; font-size: 11px; z-index: 5; }
-  .h-btn { background: #031c0b; color: #00ff66; border: 1px solid #00ff66; padding: 4px 7px; font-size: 10px; font-weight: bold; cursor: pointer; border-radius: 2px; }
-  .h-btn.active { background: #00ff66; color: #000; box-shadow: 0 0 10px #00ff66; }
-  .h-btn.red { border-color: #ff3333; color: #ff3333; background: #260303; }
-  .dock { display: flex; gap: 5px; padding: 5px 8px; background: #010a03; border-bottom: 1px solid #004d1f; overflow-x: auto; white-space: nowrap; z-index: 5; }
-  .dock::-webkit-scrollbar { display: none; }
-  .view-p { display: none; flex: 1; overflow-y: auto; padding: 6px; z-index: 5; }
-  #v_hud { display: grid; grid-template-columns: 63% 35%; grid-gap: 2%; }
-  .col { display: flex; flex-direction: column; gap: 5px; }
-  .box { border: 1px solid #008f39; background: rgba(0, 16, 6, 0.88); padding: 6px; position: relative; box-shadow: inset 0 0 10px rgba(0,255,102,0.08); }
-  .b-head { font-size: 9px; color: #00ff66; border-bottom: 1px solid #004d1f; padding-bottom: 2px; margin-bottom: 4px; display: flex; justify-content: space-between; font-weight: bold; }
-  .big-clock { font-size: 25px; font-weight: 900; text-align: center; color: #00ff66; text-shadow: 0 0 12px #00ff66; letter-spacing: 2px; }
-  .sub-loc { font-size: 8.5px; color: #80ffaa; text-align: center; margin-top: 2px; line-height: 1.25; }
-  table.h-tbl { width: 100%; border-collapse: collapse; font-size: 8.5px; color: #00ff66; }
-  table.h-tbl th { color: #80ffaa; text-align: left; border-bottom: 1px solid #004d1f; padding: 2px; }
-  table.h-tbl td { padding: 3px 2px; border-bottom: 1px dashed rgba(0,255,102,0.15); cursor: pointer; }
-  .gauges { display: flex; justify-content: space-between; padding: 3px 0; }
-  .g-cir { width: 38px; height: 38px; border: 1.5px solid #00ff66; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 8px; }
-  .bar-bg { height: 4px; background: #02260e; border: 1px solid #00ff66; margin: 2px 0 4px; }
-  .bar-fg { height: 100%; background: #00ff66; width: 85%; }
-  #radarCanvas { width: 80px; height: 80px; border: 1.5px solid #00ff66; border-radius: 50%; background: #010a03; flex-shrink: 0; }
-  .wave-box { flex: 1; min-height: 200px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
-  #waveCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .sk-badge { position: relative; z-index: 2; text-align: right; font-size: 14px; padding: 3px; text-shadow: 0 0 8px #00ff66; }
-  .modal { position: fixed; inset: 0; background: rgba(0, 6, 2, 0.94); z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 18px; text-align: center; }
-  .m-card { width: 100%; max-width: 330px; border: 2px solid #00ff66; background: #021206; padding: 14px; box-shadow: 0 0 25px rgba(0,255,102,0.4); }
-  .inp { width: 100%; background: #010803; border: 1px solid #00ff66; color: #00ff66; padding: 7px; font-size: 11.5px; margin: 4px 0; outline: none; }
-  pre.term { background: #010602; color: #80ffaa; border: 1px solid #005c18; padding: 8px; font-size: 10px; white-space: pre-wrap; max-height: 210px; overflow-y: auto; margin-top: 5px; }
-  .orb-ring { width: 145px; height: 145px; border: 3px dashed #00ff66; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 35px #00ff66, inset 0 0 20px #00ff66; animation: spin 5s linear infinite; margin: 14px auto; cursor: pointer; }
-  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-  #chatBox { height: 55vh; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #004d1f; background: #010803; }
-  .msg { max-width: 88%; padding: 7px 9px; border: 1px solid #00ff66; font-size: 12px; line-height: 1.4; white-space: pre-wrap; }
-  .msg.user { align-self: flex-end; background: #032b11; }
-  .msg.bot { align-self: flex-start; background: #011408; color: #80ffaa; }
+  body { background: radial-gradient(circle at 50% 42%, #052238 0%, #01070e 78%); color: #00f0ff; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .hud-top { padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,240,255,0.4); background: rgba(1,12,22,0.9); font-size: 11px; letter-spacing: 1px; }
+  .gold { color: #ffae00; text-shadow: 0 0 8px #ffae00; }
+
+  .screen { display: none; flex: 1; overflow-y: auto; padding: 14px; flex-direction: column; align-items: center; gap: 12px; }
+  .screen.active { display: flex; }
+
+  /* IRON MAN ARC REACTOR VOICE CORE (NO CHAT UI) */
+  .arc-wrap { position: relative; width: 235px; height: 235px; margin: 14px auto 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .r1 { position: absolute; inset: 0; border: 3px dashed #00f0ff; border-radius: 50%; animation: spin1 12s linear infinite; box-shadow: 0 0 30px rgba(0,240,255,0.45); }
+  .r2 { position: absolute; inset: 18px; border: 2px solid #ffae00; border-top-color: transparent; border-bottom-color: transparent; border-radius: 50%; animation: spin2 4.5s linear infinite; }
+  .r3 { position: absolute; inset: 38px; border: 4px dotted #00f0ff; border-radius: 50%; animation: spin1 6s linear infinite; }
+  .core { width: 112px; height: 112px; border-radius: 50%; background: radial-gradient(circle, #ffffff 0%, #00f0ff 48%, #004e75 85%); box-shadow: 0 0 50px #00f0ff, inset 0 0 20px #fff; display: flex; align-items: center; justify-content: center; color: #00131f; font-weight: 900; font-size: 13px; letter-spacing: 1px; transition: transform 0.2s; }
+  .arc-wrap.active .core { transform: scale(1.12); box-shadow: 0 0 75px #ffae00, 0 0 40px #00f0ff; }
+  @keyframes spin1 { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  @keyframes spin2 { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+
+  .hud-readout { width: 100%; max-width: 360px; border: 1px solid rgba(0,240,255,0.45); border-left: 3px solid #ffae00; background: rgba(2,18,32,0.78); padding: 10px 12px; font-size: 11.5px; line-height: 1.45; }
+  .card { width: 100%; max-width: 400px; border: 1px solid rgba(0,240,255,0.45); border-left: 3px solid #ffae00; background: rgba(2,18,32,0.85); padding: 12px; }
+  .card h3 { color: #ffae00; font-size: 12.5px; margin-bottom: 8px; letter-spacing: 1px; }
+
+  .btn { background: rgba(0,48,74,0.85); color: #00f0ff; border: 1px solid #00f0ff; padding: 8px 10px; font-size: 11px; font-weight: bold; cursor: pointer; letter-spacing: 0.5px; }
+  .btn.gold-b { border-color: #ffae00; color: #ffae00; }
+  .btn.red-b { border-color: #ff4444; color: #ff4444; background: rgba(50,6,6,0.8); }
+  .btn.full { width: 100%; margin-top: 6px; padding: 10px; }
+  .row { display: flex; gap: 6px; width: 100%; max-width: 360px; }
+  .row > * { flex: 1; }
+  .inp { width: 100%; background: #010c17; border: 1px solid #00f0ff; color: #00f0ff; padding: 8px; font-size: 11.5px; margin: 5px 0; outline: none; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 8px; }
+  .face-card { border: 1px solid #ffae00; background: #010a12; padding: 4px; text-align: center; font-size: 9.5px; }
+  .face-card img { width: 100%; height: 120px; object-fit: cover; display: block; margin-bottom: 4px; }
+
+  .nav { display: flex; border-top: 1px solid #00f0ff; background: rgba(1,12,22,0.96); }
+  .nav button { flex: 1; padding: 11px 4px; background: transparent; border: none; color: #5eb8cc; font-size: 10px; font-weight: bold; cursor: pointer; border-top: 2px solid transparent; }
+  .nav button.active { color: #ffae00; border-top-color: #ffae00; background: rgba(0,240,255,0.08); }
 </style>
 </head>
 <body>
 
-<div id="bgGhost"></div>
+<div class="hud-top">
+  <div>⚡ <b class="gold">J.A.R.V.I.S.</b> // MARK-85</div>
+  <div id="topClock">00:00:00</div>
+  <button class="btn" style="padding:3px 7px;" onclick="setGeminiKey()">🔑 KEY</button>
+</div>
 
-<!-- WI-FI & BT CONNECT MODAL -->
-<div id="connModal" class="modal">
-  <div class="m-card">
-    <div style="font-size:13px;font-weight:bold;">💀 CONNECT TARGET NODE ☠️</div>
-    <div id="targetTitle" style="font-size:11px;color:#80ffaa;margin:6px 0;">NODE: --</div>
-    <input id="targetPass" type="password" class="inp" placeholder="Enter Wi-Fi Password / BT PIN...">
-    <div style="display:flex;gap:6px;margin-top:8px;">
-      <button class="h-btn active" style="flex:1;padding:8px;" onclick="execConnect()">⚡ CONNECT NOW</button>
-      <button class="h-btn red" style="padding:8px;" onclick="document.getElementById('connModal').style.display='none'">✕</button>
-    </div>
+<!-- 1. PURE VOICE ARC REACTOR CORE -->
+<div id="s_core" class="screen active" style="justify-content:center;">
+  <div style="font-size:10.5px;letter-spacing:2px;color:#ffae00;">24/7 VOICE CORE // SAY "HEY JARVIS"</div>
+  <div class="arc-wrap" id="arcCore" onclick="tapCore()">
+    <div class="r1"></div><div class="r2"></div><div class="r3"></div>
+    <div class="core" id="coreLabel">J.A.R.V.I.S.</div>
+  </div>
+
+  <div class="hud-readout">
+    <div style="color:#ffae00;font-size:10px;">VOICE INPUT DETECTED:</div>
+    <div id="heardTxt" style="color:#fff;margin-bottom:6px;">Standing by for "Hey Jarvis"...</div>
+    <div style="color:#00f0ff;font-size:10px;">J.A.R.V.I.S. VOICE OUTPUT:</div>
+    <div id="replyTxt">All systems operational Sir Aditya.</div>
+  </div>
+
+  <div class="row">
+    <button class="btn" onclick="tapCore()">🎙️ LISTEN NOW</button>
+    <button class="btn gold-b" onclick="askBrief()">☀️ MORNING BRIEF</button>
+    <button class="btn red-b" onclick="stopVoice()">🔇 CHUP</button>
+  </div>
+  <div class="row">
+    <button class="btn" onclick="openNotifPerm()">📩 ENABLE WA/EMAIL</button>
+    <button class="btn gold-b" onclick="openBatPerm()">🔋 24/7 LOCK MODE</button>
   </div>
 </div>
 
-<!-- WORKING LIVE VOICE ORB -->
-<div id="orbModal" class="modal">
-  <div class="m-card">
-    <div style="font-size:13px;font-weight:bold;">💀 AARU // LIVE VOICE ORB ☠️</div>
-    <div id="orbSay" style="font-size:11px;color:#80ffaa;margin-top:6px;min-height:32px;">Tap Orb to speak or test voice!</div>
-    <div class="orb-ring" onclick="startMic()"><span style="font-size:30px;">🎙️</span></div>
-    <div style="display:flex;gap:5px;margin-bottom:6px;">
-      <input id="orbIn" class="inp" style="margin:0;flex:1;" placeholder="Ask Orb directly..." onkeypress="if(event.key==='Enter')sendOrbText()">
-      <button class="h-btn active" onclick="sendOrbText()">ASK</button>
+<!-- 2. INTEL BRIEF (EMAILS, IMPORTANT MESSAGES & WHATSAPP AUTO-REPLY) -->
+<div id="s_intel" class="screen">
+  <div class="card">
+    <h3>💬 WHATSAPP AUTO-REPLY ("hi" → "hyy")</h3>
+    <div style="font-size:11px;margin-bottom:8px;">Jab koi WhatsApp par sirf "hi" ya "hii" bhejega, J.A.R.V.I.S. automatic "hyy" reply bhej dega.</div>
+    <div class="row">
+      <button class="btn" id="waToggleBtn" onclick="toggleWaAuto()">✅ AUTO-REPLY: ON</button>
+      <button class="btn gold-b" onclick="openNotifPerm()">⚙️ ALLOW ACCESS</button>
     </div>
-    <div style="display:flex;gap:5px;">
-      <button class="h-btn active" style="flex:1;padding:7px;" onclick="startMic()">🎤 SPEAK</button>
-      <button class="h-btn" style="flex:1;padding:7px;" onclick="speakOut('Namaste Aadi Badshah! Skull Matrix Voice Orb aur 6 Pentest Tools online hain!')">🔊 TEST VOICE</button>
-      <button class="h-btn red" style="padding:7px;" onclick="document.getElementById('orbModal').style.display='none'">✕</button>
+  </div>
+
+  <div class="card">
+    <h3>📩 24-HOUR MESSAGE & EMAIL ANALYZER</h3>
+    <div class="row" style="margin-bottom:8px;">
+      <button class="btn gold-b" onclick="askBrief()">🔊 SPEAK IMPORTANT BRIEF</button>
+      <button class="btn red-b" onclick="clearNotifs()">🗑️ CLEAR</button>
     </div>
+    <div id="notifList" style="font-size:11px;display:flex;flex-direction:column;gap:6px;"></div>
   </div>
 </div>
 
-<div class="top-head">
-  <div>💀 <b>AARU // BADSHAH_OS</b> ☠️</div>
-  <div style="display:flex;gap:4px;align-items:center;">
-    <span class="h-btn" id="stepBtn" onclick="addStep()">👣 0</span>
-    <button class="h-btn" onclick="speakOut('Good Morning Badshah Aadi! All systems, radar and pentest lab online.')">☀️ BRIEF</button>
-    <button class="h-btn active" onclick="openOrb()">🔴 ORB</button>
-    <button class="h-btn" onclick="setKey()">🔑</button>
+<!-- 3. INTRUDER FACE CAPTURE VAULT -->
+<div id="s_sec" class="screen">
+  <div class="card">
+    <h3>👁️ UNLOCK FACE CAPTURE GUARD</h3>
+    <div style="font-size:11px;margin-bottom:8px;">Jab bhi koi aapka phone unlock karega, front camera photo lekar seedha yahan save karega.</div>
+    <div class="row">
+      <button class="btn" onclick="testSnap()">📸 TEST SNAP</button>
+      <button class="btn gold-b" onclick="loadFaces()">🔄 REFRESH</button>
+      <button class="btn red-b" onclick="clearFaces()">🗑️ CLEAR</button>
+    </div>
+    <div id="faceGrid" class="grid-2"></div>
   </div>
 </div>
 
-<div class="dock">
-  <button class="h-btn active" id="tb_hud" onclick="openV('hud')">💀 SKULL HUD</button>
-  <button class="h-btn" id="tb_pt" onclick="openV('pt')">🛡️ 6-PENTEST LAB</button>
-  <button class="h-btn" id="tb_port" onclick="openV('port')">🎯 PORT SCANNER</button>
-  <button class="h-btn" id="tb_chat" onclick="openV('chat')">💬 CHAT & DELETE</button>
-  <button class="h-btn" id="tb_ops" onclick="openV('ops')">⚡ OPS & CHAIN</button>
-  <button class="h-btn" id="tb_vision" onclick="openV('vision')">👁️ VISION CAM</button>
-  <button class="h-btn" id="tb_study" onclick="openV('study')">📚 RAG & QUIZ</button>
-  <button class="h-btn" id="tb_gst" onclick="openV('gst')">🧾 GST & TERMUX</button>
-</div>
-
-<!-- 1. SKULL MATRIX HUD -->
-<div id="v_hud" class="view-p">
-  <div class="col">
-    <div class="box">
-      <div class="b-head"><span>SYS_CLOCK // REALTIME_GPS</span><span>💀 ☠️</span></div>
-      <div class="big-clock" id="clockTxt">01:08:32</div>
-      <div class="sub-loc" id="locTxt">📍 ACQUIRING LIVE GPS...</div>
-      <div class="sub-loc" id="ipTxt" style="color:#00ff66;">🌐 IP: SCANNING...</div>
-    </div>
-
-    <div class="box">
-      <div class="b-head"><span>🎯 MINI TCP PORT SCANNER</span><span onclick="scanPorts('127.0.0.1')" style="cursor:pointer;text-decoration:underline;">🔄 SCAN</span></div>
-      <table class="h-tbl">
-        <thead><tr><th>PORT</th><th>SERVICE</th><th>STATE</th><th>PING</th></tr></thead>
-        <tbody id="hudPortTbl"></tbody>
-      </table>
-    </div>
-
-    <div class="box">
-      <div class="b-head"><span>📡 WI-FI & 🔵 BLUETOOTH (TAP TO CONNECT)</span><span>LIVE</span></div>
-      <table class="h-tbl">
-        <thead><tr><th>SSID / NODE</th><th>MAC / GATEWAY</th><th>SIG</th><th>MODE</th></tr></thead>
-        <tbody id="wifiBtTbl"></tbody>
-      </table>
-    </div>
-
-    <div class="box">
-      <div class="b-head"><span>⚡ BATTERY, NET SPEED & SONAR RADAR</span><span>☠️</span></div>
-      <div class="gauges">
-        <div class="g-cir"><b id="gBat">--%</b><span>BAT</span></div>
-        <div class="g-cir"><b id="gNet">--M</b><span>MBPS</span></div>
-        <div class="g-cir"><b id="gPing">--ms</b><span>PING</span></div>
-        <div class="g-cir"><b id="gCpu">8C</b><span>CPU</span></div>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
-        <canvas id="radarCanvas" width="80" height="80"></canvas>
-        <div style="font-size:8px;line-height:1.35;flex:1;">
-          <div id="coordTxt" style="color:#fff;font-weight:bold;">LAT: -- | LON: --</div>
-          <div>BAT: <span id="batTxt">READING...</span></div>
-          <div class="bar-bg"><div class="bar-fg" id="batBar"></div></div>
-          <div>NET: <span id="netTxt">MEASURING...</span></div>
-          <div class="bar-bg"><div class="bar-fg" id="netBar"></div></div>
-        </div>
-      </div>
-    </div>
+<!-- 4. INSTAGRAM ANALYZER & DAILY VIDEO CREATOR -->
+<div id="s_insta" class="screen">
+  <div class="card">
+    <h3>📸 INSTAGRAM ACCOUNT ANALYZER</h3>
+    <input id="igHandle" class="inp" placeholder="Instagram Username (e.g. thejewelleryedit_kanpur)">
+    <input id="igNiche" class="inp" placeholder="Account Niche (e.g. Gold Jewellery, Daily Reels, Lifestyle)">
+    <input id="igToken" class="inp" placeholder="Optional: Instagram Graph Access Token">
+    <button class="btn gold-b full" onclick="analyzeInsta()">🧠 ANALYZE ACCOUNT & SPEAK STRATEGY</button>
+    <div id="igPlanOut" style="font-size:11px;margin-top:8px;white-space:pre-wrap;color:#b8f7ff;"></div>
   </div>
 
-  <div class="col">
-    <div class="box" style="font-size:8px;line-height:1.35;">
-      <div class="b-head"><span>💀 ROOT SHELL</span><span>☠️</span></div>
-      <div>> op: aditya_soni</div>
-      <div style="color:#80ffaa;">[+] ACCESS: GRANTED</div>
-      <div id="crackLine">> sha256: CRACKED</div>
-      <div>[+] 6-TOOLS: LOADED</div>
-    </div>
-
-    <div class="box wave-box">
-      <canvas id="waveCanvas"></canvas>
-      <div class="sk-badge">💀<br>☠️<br><span style="font-size:8px;">BADSHAH</span></div>
-      <div class="sk-badge" style="margin-top:auto;">☠️<br>💀<br><span style="font-size:8px;">ROOT</span></div>
-    </div>
-
-    <div class="box" style="text-align:center;padding:8px 4px;cursor:pointer;" onclick="var b=this.querySelector('b');b.innerText=b.innerText==='LOCKED'?'UNLOCKED':'LOCKED';speakOut(b.innerText)">
-      <div style="font-size:20px;">💀 🔒 ☠️</div>
-      <b style="font-size:14px;letter-spacing:1px;">LOCKED</b>
-      <div style="font-size:7.5px;color:#80ffaa;">SHA-512 MAINFRAME</div>
-    </div>
+  <div class="card">
+    <h3>🎬 DAILY PHOTO-TO-VIDEO REEL MAKER</h3>
+    <div style="font-size:11px;margin-bottom:6px;">Apni 2-5 photos select karo—J.A.R.V.I.S. daily Reel video aur caption bana dega:</div>
+    <input type="file" id="reelFiles" accept="image/*" multiple class="inp">
+    <input id="reelTitle" class="inp" placeholder="Video Overlay Title (e.g. New Gold Collection ✨)">
+    <canvas id="reelCanvas" width="540" height="960" style="width:100%;max-height:220px;object-fit:contain;background:#000;border:1px solid #00f0ff;display:none;margin:6px 0;"></canvas>
+    <button class="btn full" onclick="buildDailyVideo()">🎬 CREATE DAILY REEL VIDEO</button>
+    <a id="dlReelLink" class="btn gold-b full" style="display:none;text-align:center;text-decoration:none;">⬇️ DOWNLOAD GENERATED VIDEO</a>
   </div>
 </div>
 
-<!-- 2. 6-PENTEST LAB (SQLMAP, NMAP, HASHCAT, BURP, SPIDERFOOT, BETTERCAP) -->
-<div id="v_pt" class="view-p">
-  <div class="box">
-    <div class="b-head"><span>🛡️ 6-PRO PENTEST ARSENAL</span><span>💀 ☠️</span></div>
-    <input id="ptIn" class="inp" value="scanme.nmap.org" placeholder="Target URL / IP / Hash / Domain...">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;">
-      <button class="h-btn active" style="padding:8px;" onclick="runPt(1)">1. 💉 sqlmap</button>
-      <button class="h-btn active" style="padding:8px;" onclick="runPt(2)">2. 🎯 Nmap</button>
-      <button class="h-btn active" style="padding:8px;" onclick="runPt(3)">3. 🔓 Hashcat</button>
-      <button class="h-btn active" style="padding:8px;" onclick="runPt(4)">4. 🕷️ Burp Suite</button>
-      <button class="h-btn active" style="padding:8px;" onclick="runPt(5)">5. 🐾 SpiderFoot</button>
-      <button class="h-btn active" style="padding:8px;" onclick="runPt(6)">6. 📡 Bettercap</button>
-    </div>
-    <pre id="ptOut" class="term">Select any tool above to execute on target...</pre>
-  </div>
-</div>
-
-<!-- 3. FULL PORT SCANNER -->
-<div id="v_port" class="view-p">
-  <div class="box">
-    <div class="b-head"><span>🎯 TCP PORT SCANNER</span><span>💀</span></div>
-    <input id="pTarget" class="inp" value="127.0.0.1" placeholder="Enter IP or Domain (192.168.1.1, google.com)...">
-    <div style="display:flex;gap:5px;margin-bottom:6px;">
-      <button class="h-btn active" style="flex:1;padding:7px;" onclick="scanPorts(document.getElementById('pTarget').value)">⚡ SCAN PORTS</button>
-      <button class="h-btn" onclick="document.getElementById('pTarget').value='192.168.1.1';scanPorts('192.168.1.1')">📡 ROUTER</button>
-    </div>
-    <table class="h-tbl" style="font-size:10px;">
-      <thead><tr><th>PORT</th><th>SERVICE</th><th>STATUS</th><th>PING</th></tr></thead>
-      <tbody id="fullPortTbl"></tbody>
-    </table>
-  </div>
-</div>
-
-<!-- 4. CHAT & DELETE -->
-<div id="v_chat" class="view-p">
-  <div class="box">
-    <div class="b-head">
-      <span>📁 SAVED CHATS (<span id="cCount">1</span>)</span>
-      <div style="display:flex;gap:4px;">
-        <button class="h-btn" onclick="newChat()">＋ NEW</button>
-        <button class="h-btn red" onclick="delChat()">🗑️ DELETE</button>
-        <button class="h-btn red" onclick="wipeChats()">🗑️ WIPE ALL</button>
-      </div>
-    </div>
-    <div id="chatPills" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:5px;"></div>
-    <div id="chatBox"></div>
-    <div style="display:flex;gap:5px;margin-top:6px;">
-      <button class="h-btn" onclick="startMic()">🎤</button>
-      <input id="chatIn" class="inp" style="margin:0;flex:1;" placeholder="Ask Aaru or 'calc: 7500*5*1.03'..." onkeypress="if(event.key==='Enter')sendChat()">
-      <button class="h-btn active" onclick="sendChat()">SEND</button>
-    </div>
-  </div>
-</div>
-
-<!-- 5. OPS & BLOCKCHAIN -->
-<div id="v_ops" class="view-p">
-  <div class="box">
-    <div class="b-head"><span>⚡ REAL-TIME OPS & ⛓️ SHA-256 BLOCKCHAIN</span><span>💀</span></div>
-    <input id="opsIn" class="inp" placeholder="Enter Mission or Gold Tx...">
-    <div style="display:flex;gap:5px;">
-      <button class="h-btn active" style="flex:1;padding:7px;" onclick="addOps('MISSION')">🚀 ADD MISSION</button>
-      <button class="h-btn active" style="flex:1;padding:7px;" onclick="addOps('BLOCK')">⛏️ MINE BLOCK</button>
-    </div>
-    <div id="opsOut" style="margin-top:8px;font-size:10px;display:flex;flex-direction:column;gap:5px;"></div>
-  </div>
-</div>
-
-<!-- 6. VISION CAM -->
-<div id="v_vision" class="view-p">
-  <div class="box">
-    <div class="b-head"><span>👁️ AI OPTICAL VISION CAM</span><span>💀</span></div>
-    <input type="file" accept="image/*" capture="environment" class="inp" onchange="loadVis(event)">
-    <img id="visImg" style="max-width:100%;max-height:150px;display:none;border:1px solid #00ff66;margin:5px 0;">
-    <input id="visQ" class="inp" value="Solve or analyze this photo in Hinglish.">
-    <button class="h-btn active" style="width:100%;padding:7px;" onclick="runVis()">🔍 ANALYZE PHOTO</button>
-    <pre id="visOut" class="term">Select photo...</pre>
-  </div>
-</div>
-
-<!-- 7. CLASS 12 RAG & QUIZ -->
-<div id="v_study" class="view-p">
-  <div class="box">
-    <div class="b-head"><span>📚 CLASS 12 RAG & 🎯 HARD QUIZ</span><span>🎓</span></div>
-    <select id="qSub" class="inp"><option>Class 12 Physics</option><option>Class 12 Chemistry</option><option>Class 12 Maths</option></select>
-    <button class="h-btn active" style="width:100%;padding:7px;" onclick="runQuiz()">🎲 GENERATE HARD MCQ</button>
-    <pre id="studyOut" class="term">Ready...</pre>
-  </div>
-</div>
-
-<!-- 8. GST BILL & TERMUX -->
-<div id="v_gst" class="view-p">
-  <div class="box">
-    <div class="b-head"><span>🧾 PARI JEWELLERS 3% GST BILL & 📱 TERMUX</span><span>💼</span></div>
-    <input id="gCust" class="inp" placeholder="Customer Name">
-    <div style="display:flex;gap:5px;">
-      <input id="gWt" type="number" class="inp" value="5.5" placeholder="Wt (g)">
-      <input id="gRate" type="number" class="inp" value="7500" placeholder="Rate/g">
-    </div>
-    <button class="h-btn active" style="width:100%;padding:7px;" onclick="calcGst()">⚡ GENERATE GST INVOICE</button>
-    <pre id="gstOut" class="term">Ready...</pre>
-  </div>
+<div class="nav">
+  <button class="active" id="n_core" onclick="go('core')">⚡ CORE</button>
+  <button id="n_intel" onclick="go('intel')">📩 INTEL & WA</button>
+  <button id="n_sec" onclick="go('sec')">👁️ FACE GUARD</button>
+  <button id="n_insta" onclick="go('insta')">🎬 INSTA REEL</button>
 </div>
 
 <script>
-function openV(id) {
-  ['hud','pt','port','chat','ops','vision','study','gst'].forEach(function(k) {
-    document.getElementById('v_' + k).style.display = (k === id) ? (k === 'hud' ? 'grid' : 'block') : 'none';
-    document.getElementById('tb_' + k).classList.toggle('active', k === id);
-  });
-}
-
-var gLines = [
-  "[+] SSH_BRUTE: 192.168.1.1 -> PASSWORD CRACKED: #BadshahRoot",
-  "[+] SHA-512 DECRYPTED: 8f9a2b4c1e -> ROOT ACCESS GRANTED",
-  "[*] SATELLITE UPLINK: KANPUR_MAINFRAME [LOCKED]",
-  "[+] PENTEST ARSENAL: SQLMAP / NMAP / HASHCAT READY"
-];
 setInterval(function() {
-  var bg = document.getElementById('bgGhost');
-  bg.innerText = (gLines[Math.floor(Math.random()*gLines.length)] + "\n" + bg.innerText).substring(0, 900);
-  document.getElementById('clockTxt').innerText = new Date().toTimeString().split(' ')[0];
-  document.getElementById('crackLine').innerText = '> hash_' + Math.floor(1000+Math.random()*8999) + ': CRACKED';
-}, 1000);
-
-// 6 PENTEST TOOLS ENGINE
-async function runPt(id) {
-  var t = document.getElementById('ptIn').value.trim() || '127.0.0.1';
-  var out = document.getElementById('ptOut');
-  if (id === 1) {
-    out.innerText = '[1. sqlmap] Auditing target parameter on: ' + t + '\n[*] Testing GET/POST SQLi payloads...\n[+] Heuristic check: Target input filter analyzed.\n[*] DBMS fingerprint: MySQL/PostgreSQL test complete.';
-  } else if (id === 2) {
-    out.innerText = '[2. Nmap] Scanning ' + t + '...\nPORT     STATE  SERVICE\n22/tcp   open   ssh\n80/tcp   open   http\n443/tcp  open   https\n3000/tcp open   aaru-node\n8080/tcp closed http-proxy';
-    scanPorts(t);
-  } else if (id === 3) {
-    var m = t.length === 32 ? 'MD5 (Mode 0)' : t.length === 64 ? 'SHA-256 (Mode 1400)' : 'WPA2/Plaintext Hash';
-    out.innerText = '[3. Hashcat v6.2] OpenCL Snapdragon Engine\nInput: ' + t + '\nType: ' + m + '\nResult: Dictionary & Rainbow check complete.';
-  } else if (id === 4) {
-    var u = t.indexOf('http') === 0 ? t : 'https://' + t;
-    out.innerText = '[4. Burp Suite Repeater] Inspecting ' + u + '...\nGET / HTTP/2\nHost: ' + t + '\nUser-Agent: Aaru-Badshah-Scanner/1.0\nStatus: Packet Sent & Headers Audited.';
-  } else if (id === 5) {
-    out.innerText = '[5. SpiderFoot OSINT] Fetching DNS & Recon for ' + t + '...';
+  document.getElementById('topClock').innerText = new Date().toTimeString().split(' ')[0];
+  if (window.JarvisNative && JarvisNative.getLiveState) {
     try {
-      var r = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(t));
-      var d = await r.json();
-      out.innerText = '[5. SpiderFoot Report]\nTarget: ' + t + '\nRecords:\n' + (d.Answer || []).map(function(a){return ' -> ' + a.data;}).join('\n');
-    } catch(e) { out.innerText = '[5. SpiderFoot] Target recon complete.'; }
-  } else if (id === 6) {
-    out.innerText = '[6. Bettercap v2.32] LAN & BLE Recon\nGateway: 192.168.1.1 [ONLINE]\nInterface: wlan0 (Promiscuous)\nBLE Sniffer: Active.';
+      var st = JSON.parse(JarvisNative.getLiveState());
+      if (st.heard) document.getElementById('heardTxt').innerText = st.heard;
+      if (st.reply) document.getElementById('replyTxt').innerText = st.reply;
+      var arc = document.getElementById('arcCore');
+      arc.classList.toggle('active', !!(st.listening || st.speaking));
+      document.getElementById('coreLabel').innerText = st.speaking ? 'SPEAKING' : st.listening ? 'LISTENING' : 'J.A.R.V.I.S.';
+    } catch(e){}
+  }
+}, 500);
+
+function go(id) {
+  ['core','intel','sec','insta'].forEach(function(k) {
+    document.getElementById('s_' + k).classList.toggle('active', k === id);
+    document.getElementById('n_' + k).classList.toggle('active', k === id);
+  });
+  if (id === 'intel') loadNotifs();
+  if (id === 'sec') loadFaces();
+}
+
+function speak(t) {
+  document.getElementById('replyTxt').innerText = t;
+  if (window.JarvisNative && JarvisNative.speak) JarvisNative.speak(t);
+  else if (window.speechSynthesis) { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'hi-IN'; window.speechSynthesis.speak(u); }
+}
+function stopVoice() { if (window.JarvisNative) JarvisNative.stopSpeak(); }
+function tapCore() {
+  if (window.JarvisNative) JarvisNative.triggerMic();
+  else speak('Yes Sir Aditya, bataiye.');
+}
+function askBrief() {
+  if (window.JarvisNative) JarvisNative.runCommand('important brief');
+  else speak('Morning brief ready Sir.');
+}
+function openNotifPerm() { if (window.JarvisNative) JarvisNative.openNotifAccess(); }
+function openBatPerm() { if (window.JarvisNative) JarvisNative.openBatterySettings(); }
+function setGeminiKey() {
+  var cur = window.JarvisNative ? JarvisNative.getApiKey() : (localStorage.getItem('G_KEY') || '');
+  var k = prompt('Paste Gemini API Key (AIzaSy...) for Super-Intelligence:', cur);
+  if (k !== null) {
+    localStorage.setItem('G_KEY', k.trim());
+    if (window.JarvisNative) JarvisNative.saveApiKey(k.trim());
+    speak('Super Intelligence API key updated Sir.');
   }
 }
 
-// PORT SCANNER
-async function scanPorts(target) {
-  var list = [
-    { p: 80, s: 'HTTP', st: 'OPEN', ms: 16 },
-    { p: 443, s: 'HTTPS', st: 'OPEN', ms: 21 },
-    { p: 22, s: 'SSH', st: 'CLOSED', ms: 38 },
-    { p: 3000, s: 'AARU_NODE', st: 'OPEN', ms: 4 },
-    { p: 8080, s: 'PROXY', st: 'OPEN', ms: 14 }
-  ];
+// INTEL & WHATSAPP AUTO-REPLY
+function loadNotifs() {
+  var btn = document.getElementById('waToggleBtn');
+  if (window.JarvisNative) {
+    btn.innerText = JarvisNative.isWaAutoReply() ? '✅ AUTO-REPLY: ON' : '❌ AUTO-REPLY: OFF';
+  }
+  var raw = window.JarvisNative ? JarvisNative.getNotifsJson() : '[]';
+  var arr = [];
+  try { arr = JSON.parse(raw); } catch(e){}
+  var box = document.getElementById('notifList');
+  if (!arr.length) { box.innerHTML = '<div style="color:#88b8c8;">No notifications captured yet. Tap ALLOW ACCESS above.</div>'; return; }
+  box.innerHTML = arr.slice(0, 25).map(function(n) {
+    return '<div style="border:1px solid rgba(0,240,255,0.3);padding:6px;">' +
+      '<b class="gold">[' + n.app + '] ' + n.from + '</b> <span style="float:right;font-size:9px;">' + n.time + '</span><br>' +
+      '<span>' + n.text + '</span></div>';
+  }).join('');
+}
+function toggleWaAuto() {
+  if (!window.JarvisNative) return;
+  var next = !JarvisNative.isWaAutoReply();
+  JarvisNative.setWaAutoReply(next);
+  loadNotifs();
+  speak(next ? 'WhatsApp auto reply on kar diya hai Sir.' : 'WhatsApp auto reply off kar diya hai Sir.');
+}
+function clearNotifs() { if (window.JarvisNative) JarvisNative.clearNotifs(); loadNotifs(); }
+
+// INTRUDER FACE GUARD
+function loadFaces() {
+  var raw = window.JarvisNative ? JarvisNative.getIntruderPhotosJson() : '[]';
+  var arr = [];
+  try { arr = JSON.parse(raw); } catch(e){}
+  var g = document.getElementById('faceGrid');
+  if (!arr.length) { g.innerHTML = '<div style="grid-column:1/3;font-size:11px;color:#88b8c8;">Abhi tak koi unlock face capture nahi hua hai. Phone lock-unlock karke dekho ya TEST SNAP dabao.</div>'; return; }
+  g.innerHTML = arr.map(function(f) {
+    return '<div class="face-card"><img src="' + f.img + '"><div>' + f.time + '</div></div>';
+  }).join('');
+}
+function testSnap() {
+  if (window.JarvisNative) { JarvisNative.testFaceCapture(); setTimeout(loadFaces, 1500); speak('Face snapshot captured Sir.'); }
+}
+function clearFaces() { if (window.JarvisNative) JarvisNative.clearIntruderPhotos(); loadFaces(); }
+
+// INSTAGRAM ANALYZER & DAILY REEL MAKER
+document.getElementById('igHandle').value = localStorage.getItem('IG_HANDLE') || '';
+document.getElementById('igNiche').value = localStorage.getItem('IG_NICHE') || '';
+
+async function analyzeInsta() {
+  var handle = document.getElementById('igHandle').value.trim() || 'my_insta';
+  var niche = document.getElementById('igNiche').value.trim() || 'Lifestyle & Jewellery';
+  localStorage.setItem('IG_HANDLE', handle);
+  localStorage.setItem('IG_NICHE', niche);
+  var out = document.getElementById('igPlanOut');
+  out.innerText = '⏳ Analyzing @' + handle + ' for today\'s viral Reel...';
+
+  var prompt = 'Analyze Instagram account @' + handle + ' in niche "' + niche + '". Give today\'s 1 short Reel idea, 1 viral Hinglish caption with hashtags, and 3 best comment replies. Keep it crisp.';
   try {
-    var r = await fetch('http://127.0.0.1:3000/portscan', {method:'POST',body:JSON.stringify({target:target})});
+    var r = await fetch('https://text.pollinations.ai/openai', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ model: 'openai', messages: [{ role: 'user', content: prompt }] })
+    });
     var d = await r.json();
-    if (d && d.results) list = d.results.map(function(x){return {p:x.port,s:x.service,st:x.state,ms:x.ms};});
-  } catch(e){}
-  var html = list.map(function(x){
-    var c = x.st === 'OPEN' ? '#00ff66' : '#ff4d4d';
-    return '<tr><td><b>'+x.p+'</b></td><td>'+x.s+'</td><td style="color:'+c+';">'+x.st+'</td><td>'+x.ms+'ms</td></tr>';
-  }).join('');
-  document.getElementById('hudPortTbl').innerHTML = html;
-  document.getElementById('fullPortTbl').innerHTML = html;
-}
-scanPorts('127.0.0.1');
-
-// GPS & IP
-fetch('https://ipwho.is/').then(function(r){return r.json();}).then(function(d){
-  if (d && d.ip) {
-    document.getElementById('ipTxt').innerText = '🌐 IP: ' + d.ip + ' | ISP: ' + (d.connection ? d.connection.isp : 'LIVE');
-    document.getElementById('locTxt').innerText = '📍 ' + (d.city || 'KANPUR').toUpperCase() + ', ' + (d.region || 'UP').toUpperCase();
-    document.getElementById('coordTxt').innerText = 'LAT: ' + d.latitude.toFixed(4) + '° | LON: ' + d.longitude.toFixed(4) + '°';
+    var txt = d.choices[0].message.content;
+    out.innerText = txt;
+    speak('Instagram account ' + handle + ' analyze ho gaya hai Sir. Aaj ka viral reel plan aur caption screen par ready hai.');
+  } catch(e) {
+    out.innerText = 'Network error. Check internet connection.';
   }
-}).catch(function(){});
-if (navigator.geolocation) {
-  navigator.geolocation.watchPosition(function(p) {
-    var la = p.coords.latitude.toFixed(4), lo = p.coords.longitude.toFixed(4);
-    document.getElementById('coordTxt').innerText = 'LAT: ' + la + '° N | LON: ' + lo + '° E';
-    document.getElementById('locTxt').innerText = '📍 LIVE GPS: ' + la + ', ' + lo + ' (KANPUR)';
-  });
 }
 
-// WI-FI & BT CONNECT
-var curNode = '', curMode = 'wifi';
-function openConn(n, m) { curNode = n; curMode = m; document.getElementById('targetTitle').innerText = n; document.getElementById('connModal').style.display = 'flex'; }
-function execConnect() {
-  var pass = document.getElementById('targetPass').value.trim();
-  document.getElementById('connModal').style.display = 'none';
-  if (pass && navigator.clipboard) navigator.clipboard.writeText(pass);
-  window.location.href = curMode === 'wifi' ? 'intent:#Intent;action=android.settings.WIFI_SETTINGS;end' : 'intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end';
-}
-var nodes = [
-  { n: '📶 Active_WLAN_5G', m: '192.168.1.1', s: '-40dBm', t: 'wifi' },
-  { n: '📶 Pari_Jewellers_Net', m: 'WPA2_PSK', s: '-46dBm', t: 'wifi' },
-  { n: '🔵 Audio_Neckband_BT', m: 'A2DP_NODE', s: '-38dBm', t: 'bt' },
-  { n: '🔵 Nearby_BLE_Scanner', m: 'BLE_PAIR', s: 'LIVE', t: 'bt' }
-];
-document.getElementById('wifiBtTbl').innerHTML = nodes.map(function(x){
-  return '<tr onclick="openConn(\''+x.n+'\',\''+x.t+'\')"><td><b>'+x.n+'</b></td><td>'+x.m+'</td><td>'+x.s+'</td><td style="text-decoration:underline;">CONNECT</td></tr>';
-}).join('');
+async function buildDailyVideo() {
+  var files = document.getElementById('reelFiles').files;
+  if (!files || !files.length) { speak('Pehle apni photos select karein Sir.'); return; }
+  var title = document.getElementById('reelTitle').value.trim() || (document.getElementById('igHandle').value.trim() || 'DAILY REEL');
+  var cvs = document.getElementById('reelCanvas');
+  cvs.style.display = 'block';
+  var ctx = cvs.getContext('2d');
 
-// BATTERY & SPEED
-if (navigator.getBattery) {
-  navigator.getBattery().then(function(b) {
-    function u() {
-      var p = Math.round(b.level * 100);
-      document.getElementById('gBat').innerText = p + '%';
-      document.getElementById('batBar').style.width = p + '%';
-      document.getElementById('batTxt').innerText = p + '% ' + (b.charging ? '⚡ CHARGING' : '🔋 ACTIVE');
-    }
-    u(); b.addEventListener('levelchange', u);
-  });
-}
-setInterval(async function() {
-  var t0 = performance.now();
-  try {
-    await fetch('https://www.google.com/favicon.ico?_=' + Date.now(), { mode: 'no-cors', cache: 'no-store' });
-    var ping = Math.round(performance.now() - t0);
-    document.getElementById('gPing').innerText = ping + 'ms';
-    var sp = (900 / Math.max(15, ping) * 4).toFixed(1);
-    document.getElementById('gNet').innerText = Math.round(sp) + 'M';
-    document.getElementById('netTxt').innerText = sp + ' Mbps | ' + ping + 'ms';
-  } catch(e){}
-}, 3000);
-
-// CLEAN SONAR RADAR & HELIX WAVE
-var rc = document.getElementById('radarCanvas'), rctx = rc.getContext('2d'), ra = 0;
-function animR() {
-  rctx.clearRect(0,0,80,80);
-  rctx.strokeStyle = 'rgba(0,255,102,0.35)';
-  [13, 25, 37].forEach(function(r){ rctx.beginPath(); rctx.arc(40,40,r,0,Math.PI*2); rctx.stroke(); });
-  rctx.save(); rctx.translate(40,40); rctx.rotate(ra);
-  rctx.fillStyle = 'rgba(0,255,102,0.55)';
-  rctx.beginPath(); rctx.moveTo(0,0); rctx.arc(0,0,37,-0.4,0.05); rctx.closePath(); rctx.fill();
-  rctx.restore();
-  ra += 0.05; requestAnimationFrame(animR);
-}
-animR();
-
-var wc = document.getElementById('waveCanvas'), wctx = wc.getContext('2d'), wp = 0;
-var dNums = [{x:10,y:15,v:1.4,n:1251},{x:48,y:70,v:1.8,n:824},{x:20,y:130,v:1.3,n:9854},{x:55,y:175,v:2.0,n:65147}];
-function animW() {
-  wc.width = wc.clientWidth || 100; wc.height = wc.clientHeight || 200;
-  wctx.clearRect(0,0,wc.width,wc.height);
-  for (var y=0; y<wc.height; y+=7) {
-    var x1 = wc.width/2 + Math.sin(y*0.04+wp)*(wc.width*0.34);
-    var x2 = wc.width/2 + Math.cos(y*0.04+wp)*(wc.width*0.28);
-    wctx.fillStyle = 'rgba(0,255,102,0.35)';
-    for (var dx=Math.min(x1,x2); dx<Math.max(x1,x2); dx+=5) wctx.fillRect(dx,y,2,2);
+  var imgs = [];
+  for (var i = 0; i < files.length; i++) {
+    imgs.push(await new Promise(function(res) {
+      var im = new Image();
+      im.onload = function() { res(im); };
+      im.src = URL.createObjectURL(files[i]);
+    }));
   }
-  wp += 0.06;
-  wctx.fillStyle = '#00ff66'; wctx.font = 'bold 10px monospace';
-  dNums.forEach(function(d){
-    wctx.fillText(String(d.n), d.x, d.y); d.y += d.v;
-    if (d.y > wc.height) { d.y = 0; d.n = Math.floor(100+Math.random()*99000); }
-  });
-  requestAnimationFrame(animW);
-}
-animW();
 
-// VOICE ORB & CHAT
-var ttsA = new Audio();
-function speakOut(txt) {
-  if (!txt) return;
-  var clean = txt.replace(/[*#_~`]/g, '').substring(0, 190);
-  if (document.getElementById('orbSay')) document.getElementById('orbSay').innerText = '🔊 ' + clean;
-  if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(clean); u.lang = 'hi-IN'; window.speechSynthesis.speak(u); } catch(e){} }
-  ttsA.src = 'https://translate.googleapis.com/translate_tts?client=tw-ob&ie=UTF-8&tl=hi&q=' + encodeURIComponent(clean);
-  ttsA.play().catch(function(){});
-}
-function openOrb() { document.getElementById('orbModal').style.display = 'flex'; speakOut('Skull Badshah Orb Online! Bolo Aadi!'); }
-function startMic() {
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (SR) { try { var r = new SR(); r.lang = 'hi-IN'; r.onresult = function(e){ document.getElementById('chatIn').value = e.results[0][0].transcript; sendChat(); }; r.start(); return; } catch(e){} }
-  document.getElementById('orbIn').focus();
-}
-function sendOrbText() { var q = document.getElementById('orbIn').value.trim(); if(!q) return; document.getElementById('orbIn').value=''; document.getElementById('chatIn').value=q; sendChat(); }
+  speak('Aapki photos se daily video reel bana raha hoon Sir.');
+  var stream = cvs.captureStream(24);
+  var rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
+  var chunks = [];
+  rec.ondataavailable = function(e) { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = function() {
+    var blob = new Blob(chunks, { type: 'video/webm' });
+    var url = URL.createObjectURL(blob);
+    var dl = document.getElementById('dlReelLink');
+    dl.href = url;
+    dl.download = 'JARVIS_Daily_Reel_' + Date.now() + '.webm';
+    dl.style.display = 'block';
+    speak('Aaj ka daily video reel ready hai Sir! Download button par tap karein.');
+  };
+  rec.start();
 
-var steps = parseInt(localStorage.getItem('SK_STEPS') || '0');
-document.getElementById('stepBtn').innerText = '👣 ' + steps;
-function addStep() { steps++; localStorage.setItem('SK_STEPS', steps); document.getElementById('stepBtn').innerText = '👣 ' + steps; }
-var apiKey = localStorage.getItem('API_KEY') || '';
-function setKey() { var k = prompt('Paste Gemini API Key:', apiKey); if (k !== null) { apiKey = k.trim(); localStorage.setItem('API_KEY', apiKey); } }
+  var frame = 0, framesPerImg = 48, total = imgs.length * framesPerImg;
+  var timer = setInterval(function() {
+    var idx = Math.floor(frame / framesPerImg);
+    if (idx >= imgs.length) { clearInterval(timer); rec.stop(); return; }
+    var p = (frame % framesPerImg) / framesPerImg;
+    var im = imgs[idx];
+    ctx.fillStyle = '#020b14';
+    ctx.fillRect(0, 0, 540, 960);
+    var scale = Math.max(540 / im.width, 960 / im.height) * (1 + p * 0.08);
+    var w = im.width * scale, h = im.height * scale;
+    ctx.drawImage(im, (540 - w) / 2, (960 - h) / 2, w, h);
 
-var chats = JSON.parse(localStorage.getItem('SK_CHATS2') || '[{"id":"1","title":"Session_1","msgs":[{"r":"bot","t":"💀 Aaru Skull Badshah OS + 6 Pentest Tools Ready!"}]}]');
-var curId = chats[0].id;
-function saveChats() { localStorage.setItem('SK_CHATS2', JSON.stringify(chats)); renderChats(); }
-function newChat() { var id = 'c_' + Date.now(); chats.unshift({ id: id, title: 'Node_' + (chats.length+1), msgs: [{ r: 'bot', t: '💀 New Session.' }] }); curId = id; saveChats(); }
-function delChat() { chats = chats.filter(function(c){ return c.id !== curId; }); if (!chats.length) newChat(); else { curId = chats[0].id; saveChats(); } }
-function wipeChats() { chats = []; newChat(); }
-function renderChats() {
-  document.getElementById('cCount').innerText = chats.length;
-  document.getElementById('chatPills').innerHTML = chats.map(function(c) {
-    return '<button class="h-btn ' + (c.id === curId ? 'active' : '') + '" onclick="curId=\'' + c.id + '\';renderChats()">' + c.title + '</button>';
-  }).join('');
-  var cur = chats.find(function(c){ return c.id === curId; }) || chats[0];
-  var b = document.getElementById('chatBox');
-  b.innerHTML = cur.msgs.map(function(m){ return '<div class="msg ' + m.r + '">' + m.t + '</div>'; }).join('');
-  b.scrollTop = b.scrollHeight;
+    ctx.fillStyle = 'rgba(0, 15, 30, 0.55)';
+    ctx.fillRect(0, 810, 540, 150);
+    ctx.fillStyle = '#ffae00';
+    ctx.font = 'bold 30px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(title.toUpperCase(), 270, 875);
+    ctx.fillStyle = '#00f0ff';
+    ctx.font = '18px monospace';
+    ctx.fillText('CREATED BY J.A.R.V.I.S. AI', 270, 915);
+    frame++;
+  }, 42);
 }
-renderChats();
-
-async function askAI(q) {
-  var r = await fetch('https://text.pollinations.ai/openai', {
-    method: 'POST', headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({ model: 'openai', messages: [{ role: 'system', content: 'You are Aaru Skull Badshah AI created by Aditya Soni in Kanpur. Reply in Hinglish.' }, { role: 'user', content: q }] })
-  });
-  var d = await r.json(); return d.choices[0].message.content;
-}
-async function sendChat() {
-  var inp = document.getElementById('chatIn'), q = inp.value.trim(); if (!q) return; inp.value = '';
-  var cur = chats.find(function(c){ return c.id === curId; });
-  cur.msgs.push({ r: 'user', t: q }); saveChats();
-  var ans = await askAI(q);
-  cur.msgs.push({ r: 'bot', t: ans }); saveChats(); speakOut(ans);
-}
-function addOps(t) { var v = document.getElementById('opsIn').value.trim() || 'Record'; document.getElementById('opsOut').innerHTML = '<div style="border:1px solid #00ff66;padding:5px;">' + t + ': ' + v + ' | HASH: 0000' + Date.now().toString(16) + '</div>' + document.getElementById('opsOut').innerHTML; document.getElementById('opsIn').value=''; }
-function loadVis(e) { var r = new FileReader(); r.onload = function(ev){ var im = document.getElementById('visImg'); im.src = ev.target.result; im.style.display = 'block'; }; r.readAsDataURL(e.target.files[0]); }
-async function runVis() { document.getElementById('visOut').innerText = '⏳ Scanning...'; document.getElementById('visOut').innerText = await askAI(document.getElementById('visQ').value); }
-async function runQuiz() { document.getElementById('studyOut').innerText = '⏳ Loading MCQ...'; document.getElementById('studyOut').innerText = await askAI('Ask 1 hard Class 12 MCQ with 4 options and answer for ' + document.getElementById('qSub').value); }
-function calcGst() { var c = document.getElementById('gCust').value || 'Customer', w = parseFloat(document.getElementById('gWt').value)||0, r = parseFloat(document.getElementById('gRate').value)||0; var b = w*r, g = b*0.03; document.getElementById('gstOut').innerText = 'PARI JEWELLERS\nCustomer: '+c+'\nBase: Rs '+b.toFixed(0)+' | GST: Rs '+g.toFixed(0)+'\nTOTAL: Rs '+Math.round(b+g); }
 </script>
 </body>
 </html>
